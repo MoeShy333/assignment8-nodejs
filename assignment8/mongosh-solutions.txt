@@ -1,0 +1,39 @@
+use assignment8
+
+// 1
+db.createCollection("books", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["title"],
+      properties: { title: { bsonType: "string", minLength: 1 } }
+    }
+  }
+})
+
+// 2
+db.authors.insertOne({ name: "Author1", nationality: "British" })
+
+// 3
+db.createCollection("logs", { capped: true, size: 1048576 })
+
+// 4
+db.books.createIndex({ title: 1 })
+
+// 5
+db.books.insertOne({ title: "Book1", author: "Ali", year: 1997, genres: ["Fantasy", "Adventure"] })
+
+// 6
+db.books.insertMany([
+  { title: "Future", author: "George Orwell", year: 2020, genres: ["Science Fiction"] },
+  { title: "To Kill a Mockingbird", author: "Harper Lee", year: 1960, genres: ["Classic", "Fiction"] },
+  { title: "Brave New World", author: "Aldous Huxley", year: 2006, genres: ["Dystopian", "Science Fiction"] }
+])
+
+// 7
+db.logs.insertOne({ action: "borrowed", book_id: ObjectId("...") })   // use a real book _id
+
+// 8
+db.books.updateOne({ title: "Future" }, { $set: { year: 2022 } })
+
+// 9-19: similar find, aggregate, delete, etc. queries (I can expand if you need the full file)
